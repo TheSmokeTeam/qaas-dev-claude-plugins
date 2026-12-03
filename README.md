@@ -7,7 +7,8 @@ test-first implementation, independent verification, and release discipline so
 a developer does not need to be fluent in every QaaS repository.
 
 This plugin develops the platform itself. It is not a guide for authoring test
-scenarios with QaaS.
+scenarios with QaaS. It bundles the read-only `qaas-graph` MCP server so the
+knowledge-graph skill can query current ecosystem relationships directly.
 
 ## The workflow
 
@@ -52,7 +53,8 @@ Supporting skills have narrower responsibilities:
 - `find-qaas-knowledge` locates authoritative repository, documentation, and
   graph evidence.
 - `qaas-knowledge-graph` answers cross-repository architecture and impact
-  questions from the canonical graph.
+  questions through the bundled `qaas-graph` MCP server. Its skill file is the
+  usage entry point for the graph tools and evidence rules.
 - `add-framework-hook` supplies the Type A implementation overlay.
 - `extend-framework-core` supplies the Type B implementation overlay.
 
@@ -121,6 +123,7 @@ In Claude Code:
 
 ```text
 .claude-plugin/   package and marketplace metadata
+.mcp.json         bundled read-only QaaS graph MCP server
 commands/         thin user entry points
 skills/           one workflow or domain responsibility per skill
 agents/           isolated reviewer and verifier roles
