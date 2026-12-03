@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "qaas-graph": {
+      "type": "http",
+      "url": "https://qaas-graph-mcp.smoketeam1502.workers.dev/mcp"
+    }
+  }
+}

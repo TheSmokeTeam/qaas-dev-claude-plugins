@@ -92,6 +92,18 @@ run_claude plugin install qaas-platform-dev \
   --scope user \
   --json >"$temp_root/install.json"
 run_claude plugin list --json >"$temp_root/plugins.json"
+run_claude mcp list >"$temp_root/mcp-servers.txt"
+
+grep -Fq "qaas-graph" "$temp_root/mcp-servers.txt" || {
+  echo "bundled qaas-graph MCP server was not installed" >&2
+  cat "$temp_root/mcp-servers.txt" >&2
+  exit 1
+}
+grep -Fq "https://qaas-graph-mcp.smoketeam1502.workers.dev/mcp" "$temp_root/mcp-servers.txt" || {
+  echo "bundled qaas-graph MCP endpoint was not installed" >&2
+  cat "$temp_root/mcp-servers.txt" >&2
+  exit 1
+}
 
 python3 - "$temp_root/plugins.json" "$EXPECTED_VERSION" <<'PY'
 import json
