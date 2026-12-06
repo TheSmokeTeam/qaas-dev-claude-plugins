@@ -54,6 +54,7 @@ fallback. Provider output cannot bypass any QaaS lifecycle gate.
 
 - [Find QaaS Knowledge (evidence-or-silence router)](skills/find-qaas-knowledge/SKILL.md) — `find-qaas-knowledge`
 - [Query the QaaS Knowledge Graph](skills/qaas-knowledge-graph/SKILL.md) — `qaas-knowledge-graph`
+- [QaaS Conventions](skills/qaas-conventions/SKILL.md) — `qaas-conventions`
 - [Add a Type A Reflection Hook](skills/add-framework-hook/SKILL.md) — `add-framework-hook`
 - [Extend Type B Framework Core](skills/extend-framework-core/SKILL.md) — `extend-framework-core`
 

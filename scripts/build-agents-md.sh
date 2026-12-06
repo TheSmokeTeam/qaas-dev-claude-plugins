@@ -83,6 +83,7 @@ EOF
 EOF
   skill_item find-qaas-knowledge
   skill_item qaas-knowledge-graph
+  skill_item qaas-conventions
   skill_item add-framework-hook
   skill_item extend-framework-core
 

@@ -11,6 +11,11 @@ description: >-
 Own planning from a completed Know QaaS brief through presentation of the
 reviewed plan and the developer's approval decision. Do not implement the change.
 
+Load `qaas-conventions` during research/design and again while drafting the
+plan. It is the source-aware placement and audit overlay: use it to classify the
+change, verify repository/project ownership, and make the plan's contract,
+configuration, test, docs, and release claims auditable.
+
 Read [references/developer-interview.md](references/developer-interview.md) before
 interviewing the developer.
 
@@ -30,8 +35,10 @@ interviewing the developer.
 
 1. **Research and design.** Inspect instructions, source, callers, tests, sibling
    conventions, generated surfaces, graph relationships, and release edges.
-   Prove the bug cause or feature/refactor integration seam before asking the
-   developer anything the codebase can answer.
+   Apply `qaas-conventions` to produce an evidence ledger, placement decision,
+   and Type A/Type B/existing-behavior classification. Prove the bug cause or
+   feature/refactor integration seam before asking the developer anything the
+   codebase can answer.
 2. **Interview when decisions remain.** For a new or materially replanned change,
    follow `developer-interview.md`, which owns the required Grilling provider
    dispatch and failure behavior. Do not interview for knowledge-only, status,
@@ -44,17 +51,23 @@ interviewing the developer.
    `Provider: ponytail:ponytail — SUCCEEDED`. On failure emit
    `BLOCKED_PROVIDER: ponytail:ponytail — cause` and stop without drafting,
    review, or other downstream work; there is no internal fallback. Then create
-   the implementation plan directly. It must proportionally cover:
+   the implementation plan directly, including the `qaas-conventions` placement
+   and audit results. It must proportionally cover:
    - goal and scope;
    - confirmed decisions and non-goals;
    - source evidence and design;
    - affected repositories and files;
+   - owner, extension-model classification, contract, configuration, and
+     lifecycle/failure boundaries;
    - ordered test-first steps;
+   - convention rules that must pass before completion;
    - verification commands; and
    - release impact.
 5. **Review independently.** Give the raw request, brief, confirmed decisions,
-   and complete plan to `qaas-plan-reviewer`. Resolve every material finding and
-   repeat the review when a correction changes implementation scope or behavior.
+   complete plan, and `qaas-conventions` references to `qaas-plan-reviewer`.
+   Resolve every material finding, including convention violations or
+   undetermined placement, and repeat the review when a correction changes
+   implementation scope or behavior.
 6. **Ask for approval.** Present the reviewed plan unchanged and ask the developer
    to approve it explicitly or request changes. Reviewer readiness never
    authorizes implementation. Silence and earlier approval of an idea are not
