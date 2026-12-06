@@ -15,18 +15,30 @@ Use this skill as a self-contained, source-aware overlay on the normal QaaS
 lifecycle. Its bundled references contain the QaaS conventions; no external
 convention pack is required at runtime.
 
+## Scope and classification
+
+This skill guides development of the QaaS platform and its plugin workflow; it
+is not a guide for authoring QaaS test scenarios. A change to this plugin's
+guidance is owned by this plugin repository and is `not-applicable` to QaaS
+runtime extension ownership. Runtime behavior remains subject to live source
+evidence in the owning QaaS repository.
+
 Read the relevant reference only when needed:
 
 - [Decision matrix](references/decision-matrix.md) for repository and project
   placement.
 - [Recipes](references/recipes.md) for the smallest native implementation path
   for each extension family.
+- [Developer baseline](references/developer-baseline.md) for reproducible setup,
+  change hygiene, C# runtime safety, behavior-first tests, and package or docs
+  provenance.
 - [Ruleset](references/ruleset.md) for the pass/violation audit criteria.
 
 ## Authority and evidence
 
-Apply evidence in this order, recording the path and line or symbol for every
-material claim:
+Repository instructions and maintainer decisions override this bundled
+baseline. Apply live evidence in this order, recording the path and line or
+symbol for every material claim:
 
 1. Read the target checkout's root `CLAUDE.md` and `AGENTS.md`, then the owning
    project's `project_specs.md`.
@@ -41,7 +53,8 @@ disagrees or is insufficient; do not guess.
 
 Do not infer ownership from a class name, folder, package name, diagram, or a
 successful build. Distinguish source facts, teaching guidance, proposals, and
-inferences in the evidence ledger.
+inferences in the evidence ledger; Shampoo examples and AI output are not
+evidence on their own.
 
 ## Planning and implementation overlay
 
