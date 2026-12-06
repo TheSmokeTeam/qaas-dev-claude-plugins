@@ -8,6 +8,7 @@ ROOT = Path(__file__).parents[1]
 DEVELOP = ROOT / "skills/develop-qaas-change/SKILL.md"
 PLAN = ROOT / "skills/plan-qaas-change/SKILL.md"
 IMPLEMENT = ROOT / "skills/implement-qaas-change/SKILL.md"
+CONVENTIONS = ROOT / "skills/qaas-conventions/SKILL.md"
 README = ROOT / "README.md"
 VALIDATE = ROOT / "scripts/validate-plugin.sh"
 AGENT_NAMES = ("qaas-plan-reviewer", "qaas-verifier")
@@ -174,6 +175,22 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, implementation)
+
+    def test_qaas_conventions_are_required_across_change_lifecycle(self) -> None:
+        conventions = self.text(CONVENTIONS)
+        planning = self.text(PLAN)
+        implementation = self.text(IMPLEMENT)
+        reviewer = self.text(ROOT / "agents/qaas-plan-reviewer.md")
+        verifier = self.text(ROOT / "agents/qaas-verifier.md")
+
+        self.assertIn("Every violation is blocking", conventions)
+        self.assertIn("bundled references", conventions)
+        self.assertIn("qaas-conventions", planning)
+        self.assertIn("qaas-conventions", implementation)
+        self.assertIn("QaaS Conventions Audit", reviewer + verifier)
+        self.assertIn("exact", verifier)
+        self.assertIn("`file:line`", verifier)
+        self.assertIn("smallest native QaaS fix", verifier)
 
     def test_formal_plan_machinery_is_deleted(self) -> None:
         for relative in REMOVED_FILES:

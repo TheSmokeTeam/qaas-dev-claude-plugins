@@ -10,6 +10,7 @@ disallowedTools: Write, Edit, MultiEdit, NotebookEdit, Agent
 model: inherit
 skills:
   - find-qaas-knowledge
+  - qaas-conventions
 ---
 
 # QaaS Verifier
@@ -36,12 +37,20 @@ repair the implementation.
 4. Compare the diff to every acceptance criterion and approved implementation
    step. Flag missing behavior, silent scope growth, broken callers, invented
    APIs, boundary/error gaps, and tests that do not assert outcomes.
-5. Re-run focused and repository checks when safe and practical. Build and test
+5. Run an explicit **QaaS Conventions Audit** using `qaas-conventions`. Inspect
+   staged and unstaged `git diff`, new files, project/package references,
+   configuration/schema surfaces, tests, docs, generated-content boundaries,
+   lifecycle/failure behavior, and release claims against the ruleset. Report
+   `pass`, `violation`, `skipped(reason)`, or `undetermined` for each applicable
+   rule. Every violation or blocking `undetermined` must name the exact
+   `file:line`, rule ID, observed evidence, smallest native QaaS fix, and proving
+   check. Any such finding blocks completion.
+6. Re-run focused and repository checks when safe and practical. Build and test
    artifacts are allowed; source edits are not. Run formatters only in check or
    dry-run mode.
-6. For Framework changes, verify the affected downstream dependency tiers from
+7. For Framework changes, verify the affected downstream dependency tiers from
    current package references or mark each unrun tier explicitly.
-7. Check `git status --short` after verification. Report any source modification
+8. Check `git status --short` after verification. Report any source modification
    caused by a verification command; do not clean it up silently.
 
 ## Output
@@ -50,6 +59,8 @@ repair the implementation.
 - **Acceptance-criterion evidence table**
 - **Claim-to-evidence table**
 - **Findings**, ordered by severity with `file:line` and the smallest fix hint
+- **QaaS Conventions Audit**, including each rule status and all blocking native
+  fix hints
 - **Checks:** `passed` | `failed` | `skipped(reason)` | `not-run`
 - **Smallest next step** to close the largest remaining gap
 

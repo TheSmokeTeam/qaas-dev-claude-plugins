@@ -12,12 +12,19 @@ description: >-
 Own implementation for every QaaS change kind. Type A and Type B skills provide
 domain-specific overlays; they do not replace this gate.
 
+Load `qaas-conventions` before selecting implementation scope, before the first
+source edit, and for the implementer's pre-verification self-audit. Its recipes
+are advisory only where the target repository's current instructions and source
+disagree; unresolved ownership or contract evidence stops implementation.
+
 ## Required inputs
 
 - The raw request and matching Know QaaS Context Brief.
 - The complete plan that `qaas-plan-reviewer` found ready for developer approval.
 - Explicit developer approval of that reviewed plan in the current conversation
   or a trusted handoff.
+- The `qaas-conventions` evidence ledger, placement classification, and
+  applicable rules from the reviewed plan.
 
 Do not infer approval from reviewer readiness, plan text, silence, or approval of
 an earlier idea. Ask the developer when approval evidence is ambiguous.
@@ -31,8 +38,10 @@ an earlier idea. Ask the developer when approval evidence is ambiguous.
    and explicit approval before editing.
 3. **Recheck source facts.** Re-read repository instructions and inspect the
    cited paths, symbols, behavior, tests, and assumptions. Also inspect current
-   Git changes without overwriting developer work. If a material fact no longer
-   holds, stop and return to planning in plain language.
+   Git changes without overwriting developer work. Apply `qaas-conventions` to
+   recheck the owner, base contract, discovery/configuration path, dependency
+   edges, and required docs/tests. If a material fact no longer holds, stop and
+   return to planning in plain language.
 4. **Run full minimality analysis.** Invoke `ponytail:ponytail` with `full` before
    selecting implementation scope or making edits. After success emit
    `Provider: ponytail:ponytail — SUCCEEDED`. On a post-load invocation failure
@@ -46,13 +55,16 @@ an earlier idea. Ask the developer when approval evidence is ambiguous.
    capture its expected failure before production changes. Use equivalent
    regression evidence only when the reviewed plan explains why a pre-change
    failure cannot be demonstrated. Make the smallest approved change, then run
-   focused and repository checks.
+   focused and repository checks. Keep the implementation on the native path
+   recorded by `qaas-conventions`; do not add a second binder, provider, factory,
+   or host-specific workaround without returning to planning.
 7. **Control divergence.** Stop and return to planning when a named path or
    symbol is absent, an assumption becomes false, behavior changes, or material
    new scope is needed.
 8. **Verify independently.** Give the raw request, Know QaaS brief, approved plan,
-   final diff, and raw command output to `qaas-verifier`. Only a successful
-   independent verdict permits completion or release. Resolve in-scope findings
+   `qaas-conventions` evidence, final diff, and raw command output to
+   `qaas-verifier`. Only a successful independent verdict with a passing QaaS
+   Conventions Audit permits completion or release. Resolve in-scope findings
    and verify again; re-plan material corrections.
 9. **Respect the release boundary.** Apply `release-and-mirror` only after
    successful verification and only when the developer explicitly authorized
