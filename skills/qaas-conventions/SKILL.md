@@ -23,16 +23,22 @@ guidance is owned by this plugin repository and is `not-applicable` to QaaS
 runtime extension ownership. Runtime behavior remains subject to live source
 evidence in the owning QaaS repository.
 
-Read the relevant reference only when needed:
+## Reference map
 
-- [Decision matrix](references/decision-matrix.md) for repository and project
-  placement.
-- [Recipes](references/recipes.md) for the smallest native implementation path
-  for each extension family.
-- [Developer baseline](references/developer-baseline.md) for reproducible setup,
-  change hygiene, C# runtime safety, behavior-first tests, and package or docs
-  provenance.
-- [Ruleset](references/ruleset.md) for the pass/violation audit criteria.
+Read the cross-cutting baseline for every change, then load only the route
+reference and audit criteria that apply:
+
+| Need | Reference |
+|---|---|
+| Reproducible setup, change hygiene, C# runtime safety, behavior-first tests, and package or docs provenance | [Developer baseline](references/developer-baseline.md) |
+| Repository and project placement | [Decision matrix](references/decision-matrix.md) |
+| Smallest native implementation path for an extension family | [Recipes](references/recipes.md) |
+| Pass, violation, skipped, and blocking `undetermined` criteria | [Ruleset](references/ruleset.md) |
+
+Use the matrix before choosing an owner, the matching recipe before writing the
+plan, and the ruleset during planning and verification. The references are a
+stable reusable baseline; current repository evidence resolves exact names,
+paths, versions, and volatile runtime behavior.
 
 ## Authority and evidence
 

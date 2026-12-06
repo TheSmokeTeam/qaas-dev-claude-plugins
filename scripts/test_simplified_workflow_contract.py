@@ -180,6 +180,7 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
     def test_qaas_conventions_are_required_across_change_lifecycle(self) -> None:
         conventions = self.text(CONVENTIONS)
         baseline = self.text(DEVELOPER_BASELINE)
+        readme = self.text(README)
         planning = self.text(PLAN)
         implementation = self.text(IMPLEMENT)
         reviewer = self.text(ROOT / "agents/qaas-plan-reviewer.md")
@@ -189,6 +190,8 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
         self.assertIn("bundled references", conventions)
         self.assertIn("developer-baseline.md", conventions)
         self.assertIn("not-applicable", conventions)
+        self.assertIn("Reference map", conventions)
+        self.assertIn("developer baseline", readme.lower())
         for requirement in (
             "Repository instructions and maintainer decisions override",
             "global.json",
