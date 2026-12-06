@@ -12,7 +12,7 @@ ROOT = Path(__file__).parents[1]
 PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
 MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 
-QAAS_VERSION = "0.6.0"
+QAAS_VERSION = "0.7.0"
 PROVIDERS = {
     "mattpocock-skills": {
         "repo": "mattpocock/skills",
@@ -36,7 +36,7 @@ class PluginDependencyContractTests(unittest.TestCase):
             entry["name"]: entry for entry in cls.marketplace["plugins"]
         }
 
-    def test_qaas_versions_match_060(self) -> None:
+    def test_qaas_versions_match_070(self) -> None:
         self.assertEqual(self.plugin["version"], QAAS_VERSION)
         self.assertEqual(self.marketplace["metadata"]["version"], QAAS_VERSION)
         self.assertEqual(self.entries["qaas-platform-dev"]["version"], QAAS_VERSION)
