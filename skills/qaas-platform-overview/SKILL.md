@@ -24,7 +24,7 @@ selection mechanism against live repository evidence.
 1. Read the owning repository's `CLAUDE.md` before source-level work. Read the
    relevant `project_specs.md` next. Use `README.md` only when no `CLAUDE.md`
    exists.
-2. Use `find-qaas-knowledge` to locate authoritative sources and
+2. Use `qaas-find-knowledge` to locate authoritative sources and
    `qaas-knowledge-graph` for cross-repository relationships.
 3. Treat this plugin as the authority for stable cross-repository architecture,
    not for volatile file, symbol, package-version, or family-member inventories.
@@ -54,13 +54,13 @@ or repository evidence changes.
 
 | Request | Next owner |
 |---|---|
-| Locate or explain QaaS knowledge | `find-qaas-knowledge` |
-| Prepare a feature, bugfix, or refactor plan | `plan-qaas-change` |
-| Deliver a feature, bugfix, or refactor end to end | `develop-qaas-change` |
-| Execute an already approved plan | `implement-qaas-change` |
-| Add a reflection-discovered hook | `add-framework-hook`, through the implementation owner |
-| Extend compiled framework core | `extend-framework-core`, through the implementation owner |
-| Release or mirror packages | `release-and-mirror` |
+| Locate or explain QaaS knowledge | `qaas-find-knowledge` |
+| Prepare a feature, bugfix, or refactor plan | `qaas-plan-change` |
+| Deliver a feature, bugfix, or refactor end to end | `qaas-develop-change` |
+| Execute an already approved plan | `qaas-implement-change` |
+| Add a reflection-discovered hook | `qaas-add-framework-hook`, through the implementation owner |
+| Extend compiled framework core | `qaas-extend-framework-core`, through the implementation owner |
+| Release or mirror packages | `qaas-release-and-mirror` |
 
 Knowledge-only requests stop after answering from evidence. Plan-only requests
 stop after the developer's approval decision. Implementation requests pause

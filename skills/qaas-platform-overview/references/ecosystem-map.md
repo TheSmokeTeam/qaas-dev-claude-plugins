@@ -52,7 +52,7 @@ and the documentation handoff. A Common hook change begins with that Common
 package rather than a Framework edit.
 
 The exact tracked repositories, dependency tiers, CI contract, and workflow
-names are volatile. Obtain them from `release-and-mirror`, PackageMirror's live
+names are volatile. Obtain them from `qaas-release-and-mirror`, PackageMirror's live
 instructions, project files, and current workflow runs.
 
 ## Authority order

@@ -9,7 +9,7 @@ tools: Read, Glob, Grep, Bash, Skill
 disallowedTools: Write, Edit, MultiEdit, NotebookEdit, Agent
 model: inherit
 skills:
-  - find-qaas-knowledge
+  - qaas-find-knowledge
   - qaas-conventions
 ---
 

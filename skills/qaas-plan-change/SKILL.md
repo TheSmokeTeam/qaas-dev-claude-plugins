@@ -1,5 +1,5 @@
 ---
-name: plan-qaas-change
+name: qaas-plan-change
 description: >-
   Research a QaaS platform feature, bugfix, or refactor, interview the developer,
   and prepare an evidence-backed implementation plan for independent

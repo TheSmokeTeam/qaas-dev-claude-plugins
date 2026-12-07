@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT="$ROOT/AGENTS.md"
+OUTS=("$ROOT/AGENTS.md" "$ROOT/CLAUDE.md")
 
 title_for() {
   local skill="$1"
@@ -31,8 +31,10 @@ This repository is the portable source for the `qaas-platform-dev` plugin.
 Canonical instructions live in `skills/`; this file only routes agents to the
 right owner and must stay concise.
 
-Outside Claude Code, resolve `${CLAUDE_PLUGIN_ROOT}` in linked skill commands to
-the checkout directory that contains this guide.
+`AGENTS.md` is the Codex/generic-agent entry point and `CLAUDE.md` is the Claude
+Code entry point. They are intentionally identical. Claude Code loads native
+roles from `agents/`; Codex loads project-scoped roles from `.codex/agents/`
+when the repository is trusted.
 
 ## Mandatory entry
 
@@ -71,28 +73,33 @@ fallback. Provider output cannot bypass any QaaS lifecycle gate.
 
 EOF
   skill_item qaas-platform-overview
-  skill_item develop-qaas-change
-  skill_item plan-qaas-change
-  skill_item implement-qaas-change
-  skill_item release-and-mirror
+  skill_item qaas-develop-change
+  skill_item qaas-plan-change
+  skill_item qaas-implement-change
+  skill_item qaas-release-and-mirror
 
   cat <<'EOF'
 
 ## Domain and evidence skills
 
 EOF
-  skill_item find-qaas-knowledge
+  skill_item qaas-find-knowledge
   skill_item qaas-knowledge-graph
   skill_item qaas-conventions
-  skill_item add-framework-hook
-  skill_item extend-framework-core
+  skill_item qaas-add-framework-hook
+  skill_item qaas-extend-framework-core
 
   cat <<'EOF'
 
-## Independent agents
+## Independent subagents
 
 - [QaaS plan reviewer](agents/qaas-plan-reviewer.md) — independent technical review of the implementation plan.
 - [QaaS verifier](agents/qaas-verifier.md) — non-editing verification of the implemented change.
+
+Codex definitions live in `.codex/agents/` and point to these canonical role
+procedures, so Claude and Codex use the same review and verification behavior.
+They apply when Codex opens this trusted repository checkout; they are not
+registered through `plugin.json`.
 
 ## Source-of-truth rule
 
@@ -105,18 +112,22 @@ EOF
 
 case "${1:-}" in
   "")
-    render > "$OUT"
-    echo "build-agents-md: wrote $OUT"
+    for out in "${OUTS[@]}"; do
+      render > "$out"
+      echo "build-agents-md: wrote $out"
+    done
     ;;
   --check)
     tmp="$(mktemp)"
     trap 'rm -f "$tmp"' EXIT
     render > "$tmp"
-    if ! cmp -s "$tmp" "$OUT"; then
-      echo "build-agents-md: $OUT is stale" >&2
-      diff -u "$OUT" "$tmp" || true
-      exit 1
-    fi
+    for out in "${OUTS[@]}"; do
+      if ! cmp -s "$tmp" "$out"; then
+        echo "build-agents-md: $out is stale" >&2
+        diff -u "$out" "$tmp" || true
+        exit 1
+      fi
+    done
     echo "build-agents-md: OK"
     ;;
   *)

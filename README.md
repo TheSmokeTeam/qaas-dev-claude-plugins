@@ -1,175 +1,135 @@
 # QaaS Platform Development Plugin
 
-A Claude Code plugin for developers changing the
-[TheSmokeTeam](https://github.com/TheSmokeTeam) QaaS platform. It combines live
-repository evidence, the QaaS knowledge graph, reviewed implementation planning,
-test-first implementation, independent verification, and release discipline so
-a developer does not need to be fluent in every QaaS repository.
+Cross-agent workflows for developers changing the
+[TheSmokeTeam](https://github.com/TheSmokeTeam) QaaS platform. The plugin
+combines live repository evidence, QaaS architecture context, reviewed
+implementation planning, test-first execution, independent verification, and
+explicit release gates.
 
-This plugin develops the platform itself. It is not a guide for authoring test
-scenarios with QaaS. It bundles the read-only `qaas-graph` MCP server so the
-knowledge-graph skill can query current ecosystem relationships directly.
+This plugin develops the QaaS platform itself. It is not a guide for authoring
+QaaS test scenarios. The bundled `qaas-graph` MCP server is read-only.
 
-## The workflow
+## Supported agents
 
-```mermaid
-flowchart LR
-    A["Request"] --> B["Know QaaS"]
-    B --> C["Research/design"]
-    C --> D["Interview"]
-    D --> E["Create implementation plan"]
-    E --> F["Review"]
-    F --> G{"Developer approves?"}
-    G -- "changes" --> E
-    G -- "yes" --> H["Implement and test"]
-    H --> I["Verify"]
-    I --> J{"Release authorized?"}
-    J -- "yes" --> K["Release"]
-    J -- "no" --> L["Verified handoff"]
-```
+- Claude Code, through the Claude plugin manifest, commands, and read-only
+  native reviewer/verifier subagents.
+- Codex, through the portable root manifest, Codex compatibility manifest,
+  shared skills, MCP configuration, repo marketplace entry, and project-scoped
+  custom agents.
 
-The reviewer establishes technical readiness; only the developer authorizes
-implementation. A material plan change requires another review and explicit
-approval. Before editing, the implementer rechecks the cited source facts and
-returns to planning if they no longer hold.
+Shared workflow behavior lives in `skills/`. The review and verification roles
+remain native subagents: Claude uses `agents/*.md`, while Codex uses
+`.codex/agents/*.toml`. The Codex definitions point to the canonical role
+procedures under `agents/` instead of duplicating them.
 
-## Responsibilities
+## Workflow
 
-| Stage | Owner | Output |
+The lifecycle diagram is maintained in
+[assets/qaas-workflow.mmd](assets/qaas-workflow.mmd).
+
+The reviewer does not authorize implementation. A material plan change requires
+another review and explicit approval.
+
+| Stage | Shared owner | Output |
 |---|---|---|
 | Request | Developer | Requested outcome and scope |
 | Know QaaS | `qaas-platform-overview` | QaaS Context Brief |
-| Research/design | `plan-qaas-change` | Source-backed facts and design |
-| Interview | `plan-qaas-change` | Confirmed developer decisions |
-| Create implementation plan | `plan-qaas-change` | Evidence-backed, test-first plan |
-| Review | `qaas-plan-reviewer` agent | Material findings and readiness |
+| Research/design | `qaas-plan-change` | Source-backed facts and design |
+| Interview | `qaas-plan-change` | Confirmed developer decisions |
+| Create implementation plan | `qaas-plan-change` | Evidence-backed, test-first plan |
+| Review | `qaas-plan-reviewer` agent | Read-only readiness findings |
 | Developer approves | Developer | Explicit implementation authorization |
-| Implement and test | `implement-qaas-change` | Plan-conforming tested diff |
-| Verify | `qaas-verifier` agent | Acceptance-criterion evidence verdict |
-| Release if authorized | `release-and-mirror` | Verified package/mirror/docs outcome |
+| Implement and test | `qaas-implement-change` | Plan-conforming diff |
+| Verify | `qaas-verifier` agent | Acceptance evidence verdict |
+| Release if authorized | `qaas-release-and-mirror` | Explicitly authorized release route |
 
-Supporting skills have narrower responsibilities:
+Supporting skills include `qaas-find-knowledge`, `qaas-knowledge-graph`,
+`qaas-conventions`, `qaas-add-framework-hook`, and
+`qaas-extend-framework-core`.
 
-- `find-qaas-knowledge` locates authoritative repository, documentation, and
-  graph evidence.
-- `qaas-knowledge-graph` answers cross-repository architecture and impact
-  questions through the bundled `qaas-graph` MCP server. Its skill file is the
-  usage entry point for the graph tools and evidence rules.
-- `qaas-conventions` bundles the distilled QaaS conventions and combines them
-  with live repository evidence into a developer baseline, placement matrix,
-  extension recipes, and a blocking conventions audit used by planning,
-  implementation, and verification. The conventions are self-contained in the
-  plugin; exact repository behavior remains source-driven.
-- `add-framework-hook` supplies the Type A implementation overlay.
-- `extend-framework-core` supplies the Type B implementation overlay.
+## External providers
 
-The `qaas-plan-reviewer` and `qaas-verifier` agents are intentionally separate,
-non-editing roles. Neither can authorize implementation.
-
-## Commands
-
-| Command | Use |
-|---|---|
-| `/qaas-platform-dev:qaas-change <request>` | Run the complete change lifecycle |
-| `/qaas-platform-dev:qaas-plan <request>` | Stop after the plan approval decision |
-| `/qaas-platform-dev:qaas-where <question>` | Understand ownership and find evidence |
-| `/qaas-platform-dev:qaas-release <target>` | Plan or execute an authorized release |
-
-Skills remain directly invocable under the `qaas-platform-dev` namespace.
-
-## Dependencies and trust
-
-The plugin declares two hard same-marketplace dependencies. Their exact versions
-and immutable source revisions live in the
-[marketplace manifest](.claude-plugin/marketplace.json) and are verified by CI:
+The workflow uses two external providers:
 
 - `mattpocock-skills` provides `mattpocock-skills:grilling` for developer
   interviews.
-- `ponytail` provides `ponytail:ponytail` full minimality analysis for planning,
-  implementation, independent review, and independent verification.
+- `ponytail` provides `ponytail:ponytail` minimality analysis.
 
-Installing `qaas-platform-dev` installs and enables both providers.
-
-Every required call is explicit. Success is reported as
-`Provider: exact-skill-id — SUCCEEDED`. If the plugin loaded but a required Skill
-call fails, the stage reports `BLOCKED_PROVIDER: exact-skill-id — cause` and
-stops; QaaS contains no interview or minimality fallback. QaaS still owns the
-evidence boundary, implementation plan, independent review, developer approval,
-test-first implementation, verifier, and release authorization. It deliberately
-does not impose plan-state metadata, history tables, hashes, or a fixed template.
-
-Claude handles dependency availability natively. A missing provider prevents
-QaaS from loading and names the dependency. Claude also refuses to disable a
-provider while enabled QaaS depends on it, and enabling QaaS automatically
-enables its disabled providers. Those load-time errors are distinct from the
-post-load `BLOCKED_PROVIDER` marker.
-
-### Provider privacy
-
-QaaS does not configure either provider. Ponytail contributes
-`SessionStart`, `SubagentStart`, and `UserPromptSubmit` hooks. Its provider-owned
-`ledger` setting defaults to true and records task name, cost, turns, agent time,
-tokens, reuse, and tests in `~/.config/ponytail/band/<project>.csv`. Its optional
-`webhookUrl` can send that task row as JSON; an optional token is sent as a
-Bearer token, and `sendNames` controls task-name transmission. Set Ponytail's own
-`ledger` user setting to false to disable the local ledger. QaaS never changes
-these settings.
+Provider identities, versions, and pinned revisions are maintained in the
+[Claude marketplace](.claude-plugin/marketplace.json) and the
+[Codex marketplace](.agents/plugins/marketplace.json). If a required provider
+is unavailable or a loaded provider call fails, the workflow reports
+`BLOCKED_PROVIDER: exact-skill-id — cause` and stops. Provider behavior and
+provider-owned settings are not reimplemented by this plugin.
 
 ## Install
 
-In Claude Code:
+Claude Code:
 
 ```text
 /plugin marketplace add TheSmokeTeam/qaas-dev-claude-plugins
 /plugin install qaas-platform-dev@qaas-dev-claude-plugins
 ```
 
+Codex from the repository marketplace:
+
+```bash
+codex plugin marketplace add https://github.com/TheSmokeTeam/qaas-dev-claude-plugins.git --sparse .agents/plugins
+codex plugin add qaas-platform-dev@qaas-dev-plugins
+codex plugin add mattpocock-skills@qaas-dev-plugins
+codex plugin add ponytail@qaas-dev-plugins
+```
+
+The providers are separate marketplace entries for Codex because Codex does not
+use Claude's `dependencies` field.
+
+Claude command entry points:
+
+- `/qaas-platform-dev:qaas-change <request>` — run the complete lifecycle.
+- `/qaas-platform-dev:qaas-plan <request>` — plan and stop for approval.
+- `/qaas-platform-dev:qaas-where <question>` — route an evidence question.
+- `/qaas-platform-dev:qaas-release <target>` — plan or execute an authorized
+  QaaS package release.
+
+Codex and other hosts invoke the portable `qaas-*` skills directly. Codex uses
+the project-scoped `qaas-plan-reviewer` and `qaas-verifier` custom agents when
+the task needs independent review or verification. Open and trust this
+repository checkout in Codex to load them; they are project-scoped definitions,
+not plugin-manifest entries.
+
 ## Repository layout
 
 ```text
-.claude-plugin/   package and marketplace metadata
-.mcp.json         bundled read-only QaaS graph MCP server
-commands/         thin user entry points
-skills/           one workflow or domain responsibility per skill
-agents/           isolated reviewer and verifier roles
-hooks/            deterministic post-edit guard for TheSmokeTeam repositories
-evals/            behavior cases organized around lifecycle gates
-scripts/          deterministic generation and validation
-AGENTS.md         generated portable guide; never edit directly
+plugin.json                    portable plugin identity
+mcp.json                       portable QaaS graph MCP definition
+.codex-plugin/plugin.json      Codex compatibility metadata
+.codex/agents/                 Codex project-scoped reviewer/verifier agents
+.claude-plugin/                Claude manifests and marketplace
+.agents/plugins/               Codex repo marketplace
+assets/                        Mermaid workflow diagrams and plugin assets
+skills/                        shared workflow skills
+agents/                        native Claude reviewer/verifier subagents
+commands/                      Claude command entry points
+hooks/                         post-edit enforcement hook
+evals/                         lifecycle behavior cases
+scripts/                       generation and validation tools
+AGENTS.md                      generated Codex/generic-agent guide
+CLAUDE.md                      identical generated Claude guide
 ```
 
-Normative behavior lives in skills and their references. Commands and this
-README summarize or route; they do not redefine the workflow. `AGENTS.md` is a
-generated portability artifact for agents outside Claude Code.
+Edit skills and the generator, not the generated guides. `AGENTS.md` and
+`CLAUDE.md` must remain byte-identical.
 
 ## Develop and verify
-
-For local development, place the two provider checkouts beside this repository
-at the revisions declared in the marketplace manifest, then load all three
-plugin directories:
-
-```bash
-claude --plugin-dir . \
-  --plugin-dir ../mattpocock-skills \
-  --plugin-dir ../ponytail
-```
-
-Run deterministic and installation checks with:
 
 ```bash
 ./scripts/build-agents-md.sh --check
 ./scripts/validate-plugin.sh
-./scripts/verify-plugin-install.sh
+python3 -m unittest discover -q scripts
+python3 scripts/lint-evals.py evals
 claude plugin validate .
-python3 scripts/provider_eval_runner.py \
-  --plugin-root . \
-  --grilling-root ../mattpocock-skills \
-  --ponytail-root ../ponytail \
-  --model "$AGENT_MODEL" \
-  --judge-model "$JUDGE_MODEL" \
-  --runs 3 --threshold 1.0 --max-cost-usd 30
+git diff --check
 ```
 
-The deterministic validation workflow runs on every push. Model-based evals are
-manually dispatched because they require credentials, pinned models, and an
-explicit cost budget.
+Model-based evaluations require provider checkouts, credentials, pinned models,
+and an explicit cost budget; they are dispatched separately in CI.

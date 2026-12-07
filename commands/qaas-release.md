@@ -3,7 +3,7 @@ description: Plan or execute an explicitly authorized QaaS release and PackageMi
 argument-hint: "[<repository and version>]"
 ---
 
-Apply `qaas-platform-overview`, then `release-and-mirror`, to: $ARGUMENTS
+Apply `qaas-platform-overview`, then `qaas-release-and-mirror`, to: $ARGUMENTS
 
 Do not infer release authorization, versions, dependency order, or successful
 workflow outcomes.

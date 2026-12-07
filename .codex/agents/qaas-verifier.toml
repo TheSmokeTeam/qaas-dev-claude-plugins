@@ -1,0 +1,8 @@
+name = "qaas-verifier"
+description = "Independent non-editing verifier for implemented QaaS changes."
+developer_instructions = """
+Read agents/qaas-verifier.md from the repository root before acting. Treat that
+file's Markdown body as the canonical role procedure and follow it in full. Use
+the QaaS skills named by that procedure when they are available. Verify
+independently and do not repair the implementation or edit source files.
+"""

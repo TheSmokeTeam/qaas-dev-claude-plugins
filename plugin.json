@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qaas-platform-dev",
+  "version": "0.8.0",
+  "description": "Evidence-backed QaaS platform development from ecosystem context and developer interview through reviewed planning, test-first implementation, independent verification, and authorized release.",
+  "author": { "name": "TheSmokeTeam" },
+  "homepage": "https://github.com/TheSmokeTeam/qaas-dev-claude-plugins",
+  "repository": "https://github.com/TheSmokeTeam/qaas-dev-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "qaas",
+    "platform-development",
+    "developer-interview",
+    "spec-driven-development",
+    "test-driven-development",
+    "implementation-plan",
+    "verification",
+    "csharp",
+    "dotnet",
+    "thesmoketeam"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "QaaS Platform Development",
+        "shortDescription": "Evidence-backed QaaS platform workflows",
+        "longDescription": "Plan, implement, verify, and release changes to the TheSmokeTeam QaaS platform with repository evidence and explicit lifecycle gates.",
+        "developerName": "TheSmokeTeam",
+        "category": "Development",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://github.com/TheSmokeTeam/qaas-dev-claude-plugins"
+      }
+    }
+  }
+}
