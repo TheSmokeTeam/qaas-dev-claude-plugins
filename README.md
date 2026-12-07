@@ -56,9 +56,10 @@ Supporting skills have narrower responsibilities:
   questions through the bundled `qaas-graph` MCP server. Its skill file is the
   usage entry point for the graph tools and evidence rules.
 - `qaas-conventions` bundles the distilled QaaS conventions and combines them
-  with live repository evidence into a placement matrix, extension recipes, and
-  a blocking conventions audit used by planning, implementation, and
-  verification. The conventions are self-contained in the plugin.
+  with live repository evidence into a developer baseline, placement matrix,
+  extension recipes, and a blocking conventions audit used by planning,
+  implementation, and verification. The conventions are self-contained in the
+  plugin; exact repository behavior remains source-driven.
 - `add-framework-hook` supplies the Type A implementation overlay.
 - `extend-framework-core` supplies the Type B implementation overlay.
 

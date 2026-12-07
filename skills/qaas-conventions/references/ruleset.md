@@ -15,6 +15,13 @@ is a `violation` when the stated violation condition is observed. It is
 | A4 Dependency direction | Project/package references preserve the owning repo's DAG; production does not reference tests or a shared foundation does not reference host implementations. | A new forbidden/upward/cyclic edge appears, or a project reference is used where the repository requires a package boundary. |
 | A5 Lifecycle ownership | Creation, normal release, failure release, remote ownership, and possible outliving scopes are explicit and tested or honestly marked. | Disposal, task completion, or local command cleanup is used as proof of remote shutdown or complete cleanup without source evidence. |
 
+`B1` is about the reproducible working baseline and reviewable change shape;
+it does not replace `A1` evidence or `A4` dependency-direction checks.
+
+| ID | Pass | Violation |
+|---|---|---|
+| B1 Baseline and change hygiene | Repository instructions, toolchain/build inputs, current status/base, pre-existing failures, and source/generated boundaries are checked; the diff is coherent and contains no unrelated cleanup or sensitive payloads. | The change assumes an environment or CI guarantee without checking the owning inputs, mixes unrelated work or generated edits, loses existing user changes, or reports a new failure without separating the baseline. |
+
 ## Contracts, configuration, and runtime wiring
 
 | ID | Pass | Violation |
@@ -26,14 +33,21 @@ is a `violation` when the stated violation condition is observed. It is
 | C5 Core completeness | A compiled Framework addition covers every verified factory, clone/reset/update, validation, serialization, lifecycle, and consumer path. | Only a class or one switch arm is added while another current path can omit, misconfigure, or reject the new family member. |
 | C6 Scheduling and outcomes | Launch, completion, evidence, action failure, assertion status, report filtering, and exit/exception behavior are kept distinct. | Stage number, `Task.WhenAll`, process exit zero, or report publication is treated as proof of business success or an action barrier. |
 
+`S3` checks language and runtime safety hazards; `A5` remains the ownership rule
+for lifetimes and cleanup. `T3` checks proof at discovery and package
+boundaries; `T1` remains the general test-fit rule, while `D1` and `R1` remain
+the documentation and release-boundary rules.
+
 ## Code, tests, and documentation
 
 | ID | Pass | Violation |
 |---|---|---|
 | S1 Structure and naming | Files, namespaces, public type names, async naming, nullable handling, logging, and formatting follow the nearest current sibling/configuration. | A new folder/style/namespace contradicts the owning repo, nullable warnings are suppressed, or a public rename breaks YAML/schema/docs identity without migration. |
 | S2 Failure behavior | Invalid config, missing data, hook exceptions, action failures, serialization errors, and cleanup failures retain the repository's meaningful status/cause. | A failure is swallowed, converted to false success, replaced with a broad catch, or cleanup guarantees are overstated. |
+| S3 C# runtime safety | Async/cancellation, deferred or one-shot enumeration, resource disposal, synchronization seams, and mutable-state scope follow the verified lifetime and failure contracts. | Sleeps replace completion/cancellation, a source is consumed merely for inspection, task failures or cancellation are detached, disposal scope is overstated, or state becomes process-wide without evidence. |
 | T1 Test fit | Tests assert observable behavior at the smallest boundary; integration/contract/consumer coverage exists when the change crosses that boundary. | Only mocks, compilation, a broad smoke test, or a green aggregate command is offered as proof of production integration. |
 | T2 Test-first and gates | The approved plan, failing behavioral test, implementation, focused checks, and independent verifier occur in order. | Production edits happen before approval or the planned failing case, or verification is replaced by the implementer's assertion. |
+| T3 Test and artifact provenance | Discovery/binding/configuration and the smallest runtime behavior are tested at their actual boundary; package consumers use isolated restored artifacts with source/dependency provenance when that boundary changes. | A direct-construction or project-reference test is presented as proof of discovery or package behavior, a package boundary is bypassed, or concurrency/cleanup behavior is asserted without a deterministic seam. |
 | D1 Docs and generated surfaces | XML docs, placement tags, hand-authored pages, schemas, examples, and generated-content checks are updated at their owning source. | Generated `_generated` docs are hand-edited, public config behavior lacks docs/schema updates, or a proposed example is presented as shipped behavior. |
 | R1 Release boundary | Package/version/mirror/schema/docs ripple and authorization are recorded; release work is handed off unless separately authorized. | The change tags, publishes, dispatches, bumps versions, or claims downstream/release success without exact authorization and observed evidence. |
 

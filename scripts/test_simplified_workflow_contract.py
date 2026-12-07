@@ -9,6 +9,7 @@ DEVELOP = ROOT / "skills/develop-qaas-change/SKILL.md"
 PLAN = ROOT / "skills/plan-qaas-change/SKILL.md"
 IMPLEMENT = ROOT / "skills/implement-qaas-change/SKILL.md"
 CONVENTIONS = ROOT / "skills/qaas-conventions/SKILL.md"
+DEVELOPER_BASELINE = ROOT / "skills/qaas-conventions/references/developer-baseline.md"
 README = ROOT / "README.md"
 VALIDATE = ROOT / "scripts/validate-plugin.sh"
 AGENT_NAMES = ("qaas-plan-reviewer", "qaas-verifier")
@@ -178,6 +179,8 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
 
     def test_qaas_conventions_are_required_across_change_lifecycle(self) -> None:
         conventions = self.text(CONVENTIONS)
+        baseline = self.text(DEVELOPER_BASELINE)
+        readme = self.text(README)
         planning = self.text(PLAN)
         implementation = self.text(IMPLEMENT)
         reviewer = self.text(ROOT / "agents/qaas-plan-reviewer.md")
@@ -185,6 +188,21 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
 
         self.assertIn("Every violation is blocking", conventions)
         self.assertIn("bundled references", conventions)
+        self.assertIn("developer-baseline.md", conventions)
+        self.assertIn("not-applicable", conventions)
+        self.assertIn("Reference map", conventions)
+        self.assertIn("developer baseline", readme.lower())
+        for requirement in (
+            "Repository instructions and maintainer decisions override",
+            "global.json",
+            "one-shot",
+            "Do not use sleeps",
+            "hermetic",
+            "isolated cache/feed",
+            "generated documentation",
+        ):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, baseline)
         self.assertIn("qaas-conventions", planning)
         self.assertIn("qaas-conventions", implementation)
         self.assertIn("QaaS Conventions Audit", reviewer + verifier)
