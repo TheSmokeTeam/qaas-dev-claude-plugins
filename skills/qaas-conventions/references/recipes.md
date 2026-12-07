@@ -85,6 +85,13 @@ signature, package version, YAML key, or path.
 5. Use `Runner.Setup`/`Teardown` or another existing host seam only for host
    lifecycle behavior. A reusable domain operation belongs in a hook package.
 
+Before changing a Runner path, write down the invocation, Execution, and
+Session lifetimes; configuration precedence and case resolution; construction
+versus runtime order; and the owner of each cleanup step. Verify whether the
+host entry point returns a status, applies process-exit policy, or can propagate
+an exception. Test the event/evidence timeline rather than assuming a stage,
+`Task.WhenAll`, report publication, or exit zero is a completion barrier.
+
 ## Change Mocker behavior or communication objects
 
 1. Keep server selection/routing and request/response conversion in Mocker;
@@ -107,3 +114,13 @@ release → affected downstream package references/rebuilds → mirror/schema/do
 Resolve exact tiers, versions, workflows, and artifact names from current
 repository instructions. Local build/test evidence never proves a package was
 published, mirrored, or deployed.
+
+When a change crosses a delivery boundary, use a unique package version and an
+isolated consumer with `PackageReference`; record package assets, nuspec
+dependencies, source revision, and restored dependency provenance. Check the
+actual CI artifact path and whether it tests the same Release build that is
+packed. Check mirror selection and retained-state behavior before claiming a
+version is available downstream. Update schema/catalog and documentation at
+their owning inputs, and distinguish generated-doc drift checking from a docs
+publication run. Do not publish, tag, dispatch, or mirror without explicit
+authorization.

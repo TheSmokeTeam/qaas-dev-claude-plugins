@@ -1,12 +1,12 @@
 # QaaS Developer Baseline
 
-This is the stable working baseline distilled from the QaaS contributor
-material. It complements the placement matrix and extension recipes; it does
+This is the stable working baseline for QaaS platform development. It
+complements the placement matrix and extension recipes; it does
 not replace the target checkout's current `CLAUDE.md`, `AGENTS.md`, project
 instructions, source, tests, or published documentation.
 
-Repository instructions and maintainer decisions override this baseline. The Shampoo pack,
-examples, summaries, and AI output are teaching or orientation material, not
+Repository instructions and maintainer decisions override this baseline.
+Examples, summaries, and AI output are teaching or orientation material, not
 proof of current behavior. Re-open the live source when a rule depends on an
 exact project, version, path, interface, or runtime detail. Do not copy volatile
 repository inventories into this plugin.
@@ -67,6 +67,55 @@ folder name, a successful local build, or a historical example.
   collection is not deep immutability, and a container registration's scope is
   not a substitute for source-verified lifetime semantics.
 
+## Understand execution boundaries before changing runtime behavior
+
+- Keep the Runner invocation, each Execution plan, and each Session's staged
+  actions distinct. A returned Runner is not proof that an execution was built,
+  and an integer result is not proof that every failure was converted to a
+  status. Verify the current host entry points and exception behavior before
+  wrapping or embedding Runner.
+- Treat configuration loading, construction, and execution as separate
+  boundaries. Trace base configuration, overrides, case precedence, reference
+  or environment resolution, and validation through the current builders. A
+  case-last option can change precedence and resolution timing; do not alter a
+  shared merge helper to fix one scenario without source evidence.
+- Do not infer runtime order from construction order. Data sources may be
+  deferred or materialized only when requested; discovery, binding, and direct
+  construction are different proofs. Preserve lazy and one-shot behavior.
+- A stage number, task aggregation, or completion log is not automatically a
+  synchronization barrier. Record what is launched, awaited, published, and
+  disposed, and use the repository's completion or cancellation seam when a
+  later action depends on earlier evidence.
+- Keep action failure, assertion status, report eligibility, exit code, and
+  propagated exception separate. A passing assertion can coexist with an
+  action failure, a report can be filtered, and a successful exit can be
+  vacuous when selection produced no assertions. Test the meaningful outcome
+  boundary rather than relying on a green process result.
+- Cleanup is layered. Test normal release, partial construction, per-resource
+  failure, and whether a local command owns a remote service. Continuing one
+  cleanup phase does not prove that every nested resource or remote process was
+  released.
+
+## Preserve dependency and data boundaries
+
+- Keep production projects independent of test projects. Keep Framework
+  independent of Runner and Mocker implementation assemblies, and keep reusable
+  hooks dependent on public contracts rather than host orchestration. Do not
+  introduce cycles or move code into shared Infrastructure merely because it is
+  convenient.
+- A friend assembly grants selected internal access; it is not a
+  `ProjectReference`, a public API, or transitive permission. Inspect both
+  project references and friendship declarations before using a test or host
+  shortcut.
+- Compose existing policy types before adding a new compiled policy family.
+  Builders may reset on `Configure`, and the policy checkpoint defines when a
+  limit is observed; use separate builders and verify the current chain
+  semantics rather than copying a loop around the policy.
+- Name every serialization boundary involved in a change: configuration/YAML,
+  wire payload, storage, and restored evidence may have different contracts.
+  Use the existing serializer and deserializer boundaries and test typed,
+  untyped, null, metadata, and round-trip behavior as applicable.
+
 ## Test observable behavior
 
 Prefer the smallest test that proves the changed boundary. Depending on the
@@ -96,3 +145,22 @@ documentation check against the source inputs; do not edit rendered generated
 pages. A normal implementation must record release or downstream impact but
 must not publish, tag, mirror, or dispatch workflows without explicit
 authorization.
+
+CI status is evidence only for the stages it actually runs. Check whether CI
+restores, builds, packs, and tests the same Release artifacts, and distinguish
+coverage or reporting jobs from required gates. Do not infer a formatter,
+architecture, or static-analysis gate from a workflow name or badge.
+
+Apply SemVer reasoning to every public contract, not only C# signatures. Hook
+names, YAML shape, defaults, validation acceptance, serialized communication,
+and package dependencies can all require compatibility review and downstream
+consumer checks. Record the exact source revision and dependency provenance
+when a package is consumed independently.
+
+Treat delivery as a chain: source release, package, restored consumer, mirror
+selection, family schema/catalog, and generated documentation. A package being
+published does not prove that it was mirrored or documented. A documentation
+`--check` or drift check is not the same as publication. Hand off the intended
+version, source revision, validation evidence, affected consumers, migration
+notes, and expected mirror/docs changes; release actions remain separately
+authorized.
