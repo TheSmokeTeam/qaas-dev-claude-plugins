@@ -17,6 +17,7 @@ to hardcode current inventories or package versions.
 | Mocker server/routing behavior | `QaaS.Mocker` | `ServerFactory`, server config, `TransactionStub`, server/controller tests | Transport hosting and request/response boundary; keep processor behavior in Common.Processors |
 | Mocker control DTO/channel | `QaaS.Mocker.CommunicationObjects` plus controller/consumer callers | DTO round-trip tests and `CommunicationMethods` | Passive DTOs/helpers only; no I/O, transport, or business behavior |
 | User-facing hook/config behavior | owning source repo plus `qaas-docs` inputs | XML comments, `<qaas-docs>` tags, schema generation and docs source | Update the source of generated docs, not rendered `_generated` pages |
+| Cross-cutting dependency or architecture change | The project that owns the behavior and its current dependency boundary | Production/test references, `ProjectReference` versus package edges, friendship declarations, and nearest sibling tests | Preserve the DAG; do not add production-to-tests, Framework-to-host, cycles, or shared-Infrastructure shortcuts |
 
 Classification rules:
 
@@ -33,3 +34,8 @@ Classification rules:
 Do not classify by the presence of a factory, switch, builder, or `Common` in a
 namespace. Classify by who can add the family without editing and releasing
 Framework.
+
+Before moving a type across a boundary, inspect both compile-time references
+and runtime contracts. A source diagram is not a dependency proof, and a
+successful build does not prove that package consumers, discovery, serialization,
+or generated documentation still work.

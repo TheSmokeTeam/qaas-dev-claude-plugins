@@ -59,8 +59,8 @@ disagrees or is insufficient; do not guess.
 
 Do not infer ownership from a class name, folder, package name, diagram, or a
 successful build. Distinguish source facts, teaching guidance, proposals, and
-inferences in the evidence ledger; Shampoo examples and AI output are not
-evidence on their own.
+inferences in the evidence ledger; examples and AI output are not evidence on
+their own.
 
 ## Planning and implementation overlay
 
