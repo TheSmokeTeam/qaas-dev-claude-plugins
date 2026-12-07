@@ -55,7 +55,7 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
             ROOT / "CLAUDE.md",
             ROOT / "scripts/build-agents-md.sh",
             ROOT / "plugin.json",
-            ROOT / "mcp.json",
+            ROOT / ".mcp.json",
             ROOT / ".codex-plugin/plugin.json",
             ROOT / ".claude-plugin/plugin.json",
             ROOT / ".claude-plugin/marketplace.json",

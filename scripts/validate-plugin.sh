@@ -32,7 +32,6 @@ frontmatter() {
 echo "==> manifests and versions"
 for manifest in \
   "$ROOT/plugin.json" \
-  "$ROOT/mcp.json" \
   "$ROOT/.mcp.json" \
   "$ROOT/.codex-plugin/plugin.json" \
   "$ROOT/.claude-plugin/plugin.json" \
@@ -60,11 +59,9 @@ if portable.get("$schema") != "https://agent-plugins.org/schemas/1.0.0/plugin.sc
     raise SystemExit(1)
 if codex.get("skills") != "./skills/" or codex.get("mcpServers") != "./.mcp.json" or "hooks" in codex:
     raise SystemExit(1)
-root_mcp = json.loads((root / "mcp.json").read_text())
 claude_mcp = json.loads((root / ".mcp.json").read_text())
-if root_mcp["mcpServers"]["qaas-graph"]["url"] != claude_mcp["mcpServers"]["qaas-graph"]["url"]:
-    raise SystemExit(1)
-if root_mcp["mcpServers"]["qaas-graph"]["type"] != "streamable-http":
+qaas_graph = claude_mcp["mcpServers"]["qaas-graph"]
+if qaas_graph["type"] != "http" or not qaas_graph["url"].startswith("https://"):
     raise SystemExit(1)
 print("manifest identity, version, MCP, and Codex compatibility: OK")
 ' "$ROOT" || err "plugin and marketplace name/version metadata must match"

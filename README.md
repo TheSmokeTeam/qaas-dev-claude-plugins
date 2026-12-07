@@ -101,7 +101,7 @@ not plugin-manifest entries.
 
 ```text
 plugin.json                    portable plugin identity
-mcp.json                       portable QaaS graph MCP definition
+.mcp.json                      shared Claude/Codex QaaS graph MCP definition
 .codex-plugin/plugin.json      Codex compatibility metadata
 .codex/agents/                 Codex project-scoped reviewer/verifier agents
 .claude-plugin/                Claude manifests and marketplace
