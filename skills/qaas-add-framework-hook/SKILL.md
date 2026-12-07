@@ -1,8 +1,8 @@
 ---
-name: add-framework-hook
+name: qaas-add-framework-hook
 description: >-
   Apply the Type A implementation overlay for a QaaS assertion, generator,
-  probe, or processor after implement-qaas-change validates an approved plan.
+  probe, or processor after qaas-implement-change validates an approved plan.
   Use when live evidence proves the capability is an externally extensible,
   reflection-discovered SDK hook shipped from a QaaS.Common.* package rather
   than compiled into QaaS.Framework.
@@ -10,7 +10,7 @@ description: >-
 
 # Add a Type A Reflection Hook
 
-Use this domain overlay through `implement-qaas-change`. If no current approved
+Use this domain overlay through `qaas-implement-change`. If no current approved
 plan has passed that skill's approval and source-freshness gates, stop there.
 
 ## Stable architecture
@@ -19,7 +19,7 @@ A Type A capability implements a public Framework SDK hook contract in the
 matching `QaaS.Common.*` package and is discovered at runtime. External packages
 can add one without editing Framework core. If live evidence shows that the
 platform team must edit and re-release Framework to add the member, route to
-`extend-framework-core` instead.
+`qaas-extend-framework-core` instead.
 
 ## Execution overlay
 

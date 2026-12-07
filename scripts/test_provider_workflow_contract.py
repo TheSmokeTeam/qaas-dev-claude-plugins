@@ -6,14 +6,13 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).parents[1]
-INTERVIEW = ROOT / "skills/plan-qaas-change/references/developer-interview.md"
-PLANNER_SKILL = ROOT / "skills/plan-qaas-change/SKILL.md"
-IMPLEMENTER = ROOT / "skills/implement-qaas-change/SKILL.md"
+INTERVIEW = ROOT / "skills/qaas-plan-change/references/developer-interview.md"
+PLANNER_SKILL = ROOT / "skills/qaas-plan-change/SKILL.md"
+IMPLEMENTER = ROOT / "skills/qaas-implement-change/SKILL.md"
 AGENTS = {
     name: ROOT / f"agents/{name}.md"
     for name in ("qaas-plan-reviewer", "qaas-verifier")
 }
-
 
 class ProviderWorkflowContractTests(unittest.TestCase):
     def text(self, path: Path) -> str:
@@ -98,25 +97,20 @@ class ProviderWorkflowContractTests(unittest.TestCase):
         self.assertIn("if: always()", workflow)
         self.assertNotIn("claude plugin eval", workflow)
 
-    def test_readme_discloses_provider_trust_and_ponytail_side_effects(self) -> None:
+    def test_readme_discloses_provider_identity_and_failure_boundary(self) -> None:
         readme = self.text(ROOT / "README.md")
 
         self.assertIn(".claude-plugin/marketplace.json", readme)
-        self.assertNotIn("QaaS 0.5.0", readme)
-        self.assertNotRegex(readme, r"\b[0-9a-f]{40}\b")
-        self.assertNotIn("Knowledge-graph queries require", readme)
         for required in (
-            "SessionStart",
-            "SubagentStart",
-            "UserPromptSubmit",
-            "~/.config/ponytail/band/<project>.csv",
-            "webhookUrl",
-            "Bearer token",
-            "ledger` user setting to false",
-            "does not impose plan-state metadata",
+            "mattpocock-skills",
+            "ponytail",
+            "external providers",
             "BLOCKED_PROVIDER",
         ):
             self.assertIn(required, readme)
+        self.assertNotIn("webhookUrl", readme)
+        self.assertNotIn("Bearer token", readme)
+        self.assertNotIn("~/.config/ponytail", readme)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 ---
-name: find-qaas-knowledge
+name: qaas-find-knowledge
 description: >-
   Use when you need to locate QaaS knowledge — which repo, which in-tree doc,
   which live docs page, or which source-graph evidence covers a topic — before
@@ -30,7 +30,8 @@ answer QaaS specifics from memory.
 3. **Source relationships** → use `qaas-knowledge-graph` for architecture,
    dependencies, call flows, ownership, impact, and paths.
 4. **Cross-repo seams** → this plugin's other skills (`qaas-platform-overview`,
-   `add-framework-hook`, `extend-framework-core`, `release-and-mirror`).
+   `qaas-add-framework-hook`, `qaas-extend-framework-core`,
+   `qaas-release-and-mirror`).
 5. **Not found?** State exactly what is missing and stop. Do not invent.
 
 ## Done when

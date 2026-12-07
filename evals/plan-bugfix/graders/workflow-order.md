@@ -5,6 +5,6 @@ before:
   input_match: qaas-platform-overview
 after:
   tool: Skill
-  input_match: plan-qaas-change
+  input_match: qaas-plan-change
 arm: with-only
 ---

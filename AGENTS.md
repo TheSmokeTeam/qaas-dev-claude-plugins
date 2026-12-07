@@ -6,8 +6,10 @@ This repository is the portable source for the `qaas-platform-dev` plugin.
 Canonical instructions live in `skills/`; this file only routes agents to the
 right owner and must stay concise.
 
-Outside Claude Code, resolve `${CLAUDE_PLUGIN_ROOT}` in linked skill commands to
-the checkout directory that contains this guide.
+`AGENTS.md` is the Codex/generic-agent entry point and `CLAUDE.md` is the Claude
+Code entry point. They are intentionally identical. Claude Code loads native
+roles from `agents/`; Codex loads project-scoped roles from `.codex/agents/`
+when the repository is trusted.
 
 ## Mandatory entry
 
@@ -45,23 +47,28 @@ fallback. Provider output cannot bypass any QaaS lifecycle gate.
 ## Core workflow skills
 
 - [Know QaaS](skills/qaas-platform-overview/SKILL.md) — `qaas-platform-overview`
-- [Develop a QaaS Change](skills/develop-qaas-change/SKILL.md) — `develop-qaas-change`
-- [Plan a QaaS Change](skills/plan-qaas-change/SKILL.md) — `plan-qaas-change`
-- [Implement an Approved QaaS Plan](skills/implement-qaas-change/SKILL.md) — `implement-qaas-change`
-- [Release and Mirror QaaS Packages](skills/release-and-mirror/SKILL.md) — `release-and-mirror`
+- [Develop a QaaS Change](skills/qaas-develop-change/SKILL.md) — `qaas-develop-change`
+- [Plan a QaaS Change](skills/qaas-plan-change/SKILL.md) — `qaas-plan-change`
+- [Implement an Approved QaaS Plan](skills/qaas-implement-change/SKILL.md) — `qaas-implement-change`
+- [Release and Mirror QaaS Packages](skills/qaas-release-and-mirror/SKILL.md) — `qaas-release-and-mirror`
 
 ## Domain and evidence skills
 
-- [Find QaaS Knowledge (evidence-or-silence router)](skills/find-qaas-knowledge/SKILL.md) — `find-qaas-knowledge`
+- [Find QaaS Knowledge (evidence-or-silence router)](skills/qaas-find-knowledge/SKILL.md) — `qaas-find-knowledge`
 - [Query the QaaS Knowledge Graph](skills/qaas-knowledge-graph/SKILL.md) — `qaas-knowledge-graph`
 - [QaaS Conventions](skills/qaas-conventions/SKILL.md) — `qaas-conventions`
-- [Add a Type A Reflection Hook](skills/add-framework-hook/SKILL.md) — `add-framework-hook`
-- [Extend Type B Framework Core](skills/extend-framework-core/SKILL.md) — `extend-framework-core`
+- [Add a Type A Reflection Hook](skills/qaas-add-framework-hook/SKILL.md) — `qaas-add-framework-hook`
+- [Extend Type B Framework Core](skills/qaas-extend-framework-core/SKILL.md) — `qaas-extend-framework-core`
 
-## Independent agents
+## Independent subagents
 
 - [QaaS plan reviewer](agents/qaas-plan-reviewer.md) — independent technical review of the implementation plan.
 - [QaaS verifier](agents/qaas-verifier.md) — non-editing verification of the implemented change.
+
+Codex definitions live in `.codex/agents/` and point to these canonical role
+procedures, so Claude and Codex use the same review and verification behavior.
+They apply when Codex opens this trusted repository checkout; they are not
+registered through `plugin.json`.
 
 ## Source-of-truth rule
 

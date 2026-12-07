@@ -3,7 +3,7 @@ description: Understand and route a QaaS platform question to its owning reposit
 argument-hint: "<QaaS task or question>"
 ---
 
-Apply `qaas-platform-overview`, then `find-qaas-knowledge`, to: $ARGUMENTS
+Apply `qaas-platform-overview`, then `qaas-find-knowledge`, to: $ARGUMENTS
 
 Return the Know QaaS Context Brief and evidence-backed route. Do not plan or edit
 unless the request explicitly asks for a change.

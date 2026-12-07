@@ -1,4 +1,0 @@
-interface:
-  display_name: "QaaS Conventions"
-  short_description: "Audit native QaaS architecture and extension patterns"
-  default_prompt: "Use $qaas-conventions to plan, implement, or audit a QaaS change against live repository conventions."

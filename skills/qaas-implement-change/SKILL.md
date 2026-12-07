@@ -1,5 +1,5 @@
 ---
-name: implement-qaas-change
+name: qaas-implement-change
 description: >-
   Execute an explicitly developer-approved QaaS implementation plan. Use after
   independent plan review for platform features, bugfixes, and refactors.
@@ -48,8 +48,8 @@ an earlier idea. Ask the developer when approval evidence is ambiguous.
    emit `BLOCKED_PROVIDER: ponytail:ponytail — cause` and stop with no downstream
    work or source mutation; there is no internal fallback. Provider output may
    reduce scope but may not remove requested behavior or any QaaS safety gate.
-5. **Select the domain overlay.** Use `add-framework-hook` for a proven Type A
-   hook and `extend-framework-core` for a proven Type B family. Otherwise execute
+5. **Select the domain overlay.** Use `qaas-add-framework-hook` for a proven Type A
+   hook and `qaas-extend-framework-core` for a proven Type B family. Otherwise execute
    the ordinary approved steps directly.
 6. **Implement test-first.** Establish the planned failing behavioral test and
    capture its expected failure before production changes. Use equivalent
@@ -66,7 +66,7 @@ an earlier idea. Ask the developer when approval evidence is ambiguous.
    `qaas-verifier`. Only a successful independent verdict with a passing QaaS
    Conventions Audit permits completion or release. Resolve in-scope findings
    and verify again; re-plan material corrections.
-9. **Respect the release boundary.** Apply `release-and-mirror` only after
+9. **Respect the release boundary.** Apply `qaas-release-and-mirror` only after
    successful verification and only when the developer explicitly authorized
    the exact release targets. Otherwise provide a release handoff without
    tagging, publishing, or changing remote state.

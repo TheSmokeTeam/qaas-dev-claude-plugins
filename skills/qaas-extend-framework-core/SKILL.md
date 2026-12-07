@@ -1,15 +1,15 @@
 ---
-name: extend-framework-core
+name: qaas-extend-framework-core
 description: >-
   Apply the Type B implementation overlay for a QaaS protocol or transport,
   serialization format, policy, or other closed Framework family after
-  implement-qaas-change validates an approved plan. Use when live evidence
+  qaas-implement-change validates an approved plan. Use when live evidence
   proves the capability must be compiled into and released from QaaS.Framework.
 ---
 
 # Extend Type B Framework Core
 
-Use this domain overlay through `implement-qaas-change`. If no current approved
+Use this domain overlay through `qaas-implement-change`. If no current approved
 plan has passed that skill's approval and source-freshness gates, stop there.
 
 ## Stable architecture

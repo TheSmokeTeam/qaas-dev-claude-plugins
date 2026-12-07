@@ -1,5 +1,5 @@
 ---
-name: develop-qaas-change
+name: qaas-develop-change
 description: >-
   Orchestrate a QaaS platform feature, bugfix, or refactor from ecosystem
   understanding through developer interview, a reviewed implementation plan, explicit
@@ -17,12 +17,12 @@ Own the end-to-end lifecycle while delegating each stage to its specialist.
    a plan or for the complete change lifecycle.
 2. **Know QaaS.** Apply `qaas-platform-overview` and pass its context brief
    forward.
-3. **Research/design.** Apply `plan-qaas-change` and `qaas-conventions` to
+3. **Research/design.** Apply `qaas-plan-change` and `qaas-conventions` to
    establish source-backed facts, integration seams, repository ownership,
    extension-model classification, scope, and design options.
-4. **Interview.** Continue `plan-qaas-change` to resolve material
+4. **Interview.** Continue `qaas-plan-change` to resolve material
    developer-owned decisions after research.
-5. **Create implementation plan.** Continue `plan-qaas-change` with
+5. **Create implementation plan.** Continue `qaas-plan-change` with
    `qaas-conventions` to produce the smallest complete, evidence-backed,
    convention-aware, test-first plan.
 6. **Review.** Have `qaas-plan-reviewer` check the complete plan independently.
@@ -31,14 +31,14 @@ Own the end-to-end lifecycle while delegating each stage to its specialist.
 7. **Developer approves.** Present the reviewed plan unchanged and pause until
    the developer explicitly approves it. Keep the original request so the same
    task can resume naturally.
-8. **Implement and test.** Apply `implement-qaas-change` and `qaas-conventions`
+8. **Implement and test.** Apply `qaas-implement-change` and `qaas-conventions`
    to recheck source facts, implement test-first on the verified native path, and
    run focused and repository checks.
 9. **Verify.** Have `qaas-verifier` independently compare the request, plan,
    `qaas-conventions` ruleset, diff, and observed check output. Require an
    explicit QaaS Conventions Audit with exact file/line findings; resolve
    in-scope findings and verify again; return material changes to planning.
-10. **Release if authorized.** Apply `release-and-mirror` only after successful
+10. **Release if authorized.** Apply `qaas-release-and-mirror` only after successful
     verification and explicit authorization for the exact release targets.
 
 Reviewer readiness never substitutes for developer approval. If the plan changes

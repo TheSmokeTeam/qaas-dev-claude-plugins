@@ -1,5 +1,5 @@
 ---
-name: release-and-mirror
+name: qaas-release-and-mirror
 description: >-
   Plan or execute an explicitly authorized QaaS package release, downstream
   dependency ripple, restored-package handoff, PackageMirror sync, generated

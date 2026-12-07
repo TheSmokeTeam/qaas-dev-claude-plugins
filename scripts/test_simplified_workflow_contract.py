@@ -5,9 +5,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).parents[1]
-DEVELOP = ROOT / "skills/develop-qaas-change/SKILL.md"
-PLAN = ROOT / "skills/plan-qaas-change/SKILL.md"
-IMPLEMENT = ROOT / "skills/implement-qaas-change/SKILL.md"
+DEVELOP = ROOT / "skills/qaas-develop-change/SKILL.md"
+PLAN = ROOT / "skills/qaas-plan-change/SKILL.md"
+IMPLEMENT = ROOT / "skills/qaas-implement-change/SKILL.md"
 CONVENTIONS = ROOT / "skills/qaas-conventions/SKILL.md"
 DEVELOPER_BASELINE = ROOT / "skills/qaas-conventions/references/developer-baseline.md"
 README = ROOT / "README.md"
@@ -15,13 +15,13 @@ VALIDATE = ROOT / "scripts/validate-plugin.sh"
 AGENT_NAMES = ("qaas-plan-reviewer", "qaas-verifier")
 
 REMOVED_FILES = (
-    "skills/plan-qaas-change/references/plan-template.md",
-    "skills/plan-qaas-change/references/review-rubric.md",
-    "skills/plan-qaas-change/scripts/validate_plan.py",
-    "skills/plan-qaas-change/scripts/repo_snapshot.py",
-    "skills/plan-qaas-change/scripts/test_validate_plan.py",
-    "skills/plan-qaas-change/scripts/test_repo_snapshot.py",
-    "skills/plan-qaas-change/scripts/tests/fixtures/approved-plan.md",
+    "skills/qaas-plan-change/references/plan-template.md",
+    "skills/qaas-plan-change/references/review-rubric.md",
+    "skills/qaas-plan-change/scripts/validate_plan.py",
+    "skills/qaas-plan-change/scripts/repo_snapshot.py",
+    "skills/qaas-plan-change/scripts/test_validate_plan.py",
+    "skills/qaas-plan-change/scripts/test_repo_snapshot.py",
+    "skills/qaas-plan-change/scripts/tests/fixtures/approved-plan.md",
     "evals/implementation-approved/approved-plan.template.md",
     "agents/qaas-change-planner.md",
 )
@@ -51,9 +51,14 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
         paths = {
             ROOT / "README.md",
             ROOT / "AGENTS.md",
+            ROOT / "CLAUDE.md",
             ROOT / "scripts/build-agents-md.sh",
+            ROOT / "plugin.json",
+            ROOT / "mcp.json",
+            ROOT / ".codex-plugin/plugin.json",
             ROOT / ".claude-plugin/plugin.json",
             ROOT / ".claude-plugin/marketplace.json",
+            ROOT / ".agents/plugins/marketplace.json",
             *ROOT.glob("skills/**/SKILL.md"),
             *ROOT.glob("skills/**/references/*.md"),
             *ROOT.glob("agents/*.md"),
@@ -91,20 +96,20 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
 
     def test_readme_matches_flow_ownership_and_change_loop(self) -> None:
         readme = self.text(README)
-        self.assertIn('G -- "changes" --> E', readme)
+        self.assertIn("E -- no --> C", readme)
         self.assertNotIn('G -- "changes" --> C', readme)
 
         expected_rows = (
             "| Request | Developer |",
             "| Know QaaS | `qaas-platform-overview` |",
-            "| Research/design | `plan-qaas-change` |",
-            "| Interview | `plan-qaas-change` |",
-            "| Create implementation plan | `plan-qaas-change` |",
+            "| Research/design | `qaas-plan-change` |",
+            "| Interview | `qaas-plan-change` |",
+            "| Create implementation plan | `qaas-plan-change` |",
             "| Review | `qaas-plan-reviewer` agent |",
             "| Developer approves | Developer |",
-            "| Implement and test | `implement-qaas-change` |",
+            "| Implement and test | `qaas-implement-change` |",
             "| Verify | `qaas-verifier` agent |",
-            "| Release if authorized | `release-and-mirror` |",
+            "| Release if authorized | `qaas-release-and-mirror` |",
         )
         for row in expected_rows:
             with self.subTest(row=row):
@@ -191,7 +196,7 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
         self.assertIn("developer-baseline.md", conventions)
         self.assertIn("not-applicable", conventions)
         self.assertIn("Reference map", conventions)
-        self.assertIn("developer baseline", readme.lower())
+        self.assertIn("qaas-conventions", readme.lower())
         for requirement in (
             "Repository instructions and maintainer decisions override",
             "global.json",
