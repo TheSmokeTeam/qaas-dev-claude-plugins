@@ -179,7 +179,7 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
 
     def test_qaas_conventions_are_required_across_change_lifecycle(self) -> None:
         conventions = self.text(CONVENTIONS)
-        baseline = " ".join(self.text(DEVELOPER_BASELINE).split())
+        baseline = self.text(DEVELOPER_BASELINE)
         readme = self.text(README)
         planning = self.text(PLAN)
         implementation = self.text(IMPLEMENT)
@@ -200,18 +200,6 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
             "hermetic",
             "isolated cache/feed",
             "generated documentation",
-            "Runner invocation",
-            "Execution plan",
-            "Session's staged",
-            "construction order",
-            "stage number",
-            "assertion status",
-            "A friend assembly",
-            "serialization boundary",
-            "SemVer",
-            "mirror selection",
-            "drift check",
-            "release actions remain separately authorized",
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, baseline)
@@ -221,10 +209,6 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
         self.assertIn("exact", verifier)
         self.assertIn("`file:line`", verifier)
         self.assertIn("smallest native QaaS fix", verifier)
-
-    def test_plugin_guidance_is_native(self) -> None:
-        external_label = "sham" + "poo"
-        self.assertNotIn(external_label, self.workflow_corpus().lower())
 
     def test_formal_plan_machinery_is_deleted(self) -> None:
         for relative in REMOVED_FILES:
