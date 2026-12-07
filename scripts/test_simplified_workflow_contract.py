@@ -11,6 +11,7 @@ IMPLEMENT = ROOT / "skills/qaas-implement-change/SKILL.md"
 CONVENTIONS = ROOT / "skills/qaas-conventions/SKILL.md"
 DEVELOPER_BASELINE = ROOT / "skills/qaas-conventions/references/developer-baseline.md"
 README = ROOT / "README.md"
+WORKFLOW_GRAPH = ROOT / "assets/qaas-workflow.mmd"
 VALIDATE = ROOT / "scripts/validate-plugin.sh"
 AGENT_NAMES = ("qaas-plan-reviewer", "qaas-verifier")
 
@@ -59,6 +60,7 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
             ROOT / ".claude-plugin/plugin.json",
             ROOT / ".claude-plugin/marketplace.json",
             ROOT / ".agents/plugins/marketplace.json",
+            WORKFLOW_GRAPH,
             *ROOT.glob("skills/**/SKILL.md"),
             *ROOT.glob("skills/**/references/*.md"),
             *ROOT.glob("agents/*.md"),
@@ -96,8 +98,11 @@ class SimplifiedWorkflowContractTests(unittest.TestCase):
 
     def test_readme_matches_flow_ownership_and_change_loop(self) -> None:
         readme = self.text(README)
-        self.assertIn("E -- no --> C", readme)
-        self.assertNotIn('G -- "changes" --> C', readme)
+        graph = self.text(WORKFLOW_GRAPH)
+        self.assertIn("assets/qaas-workflow.mmd", readme)
+        self.assertNotIn("```mermaid", readme)
+        self.assertIn("E -- no --> C", graph)
+        self.assertNotIn('G -- "changes" --> C', graph)
 
         expected_rows = (
             "| Request | Developer |",

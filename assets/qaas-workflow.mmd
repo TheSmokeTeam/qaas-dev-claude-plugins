@@ -1,0 +1,11 @@
+flowchart LR
+    A[Request] --> B[Know QaaS]
+    B --> C[Research and interview]
+    C --> D[Reviewed plan]
+    D --> E{Developer approves?}
+    E -- no --> C
+    E -- yes --> F[Implement and test]
+    F --> G[Independent verification]
+    G --> H{Release authorized?}
+    H -- yes --> I[Release handoff]
+    H -- no --> J[Verified handoff]

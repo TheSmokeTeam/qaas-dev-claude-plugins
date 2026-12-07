@@ -24,19 +24,8 @@ procedures under `agents/` instead of duplicating them.
 
 ## Workflow
 
-```mermaid
-flowchart LR
-    A[Request] --> B[Know QaaS]
-    B --> C[Research and interview]
-    C --> D[Reviewed plan]
-    D --> E{Developer approves?}
-    E -- no --> C
-    E -- yes --> F[Implement and test]
-    F --> G[Independent verification]
-    G --> H{Release authorized?}
-    H -- yes --> I[Release handoff]
-    H -- no --> J[Verified handoff]
-```
+The lifecycle diagram is maintained in
+[assets/qaas-workflow.mmd](assets/qaas-workflow.mmd).
 
 The reviewer does not authorize implementation. A material plan change requires
 another review and explicit approval.
@@ -117,6 +106,7 @@ mcp.json                       portable QaaS graph MCP definition
 .codex/agents/                 Codex project-scoped reviewer/verifier agents
 .claude-plugin/                Claude manifests and marketplace
 .agents/plugins/               Codex repo marketplace
+assets/                        Mermaid workflow diagrams and plugin assets
 skills/                        shared workflow skills
 agents/                        native Claude reviewer/verifier subagents
 commands/                      Claude command entry points
